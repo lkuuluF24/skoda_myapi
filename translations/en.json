@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your Škoda vehicle",
+        "data": {
+          "vin": "Vehicle Identification Number (VIN, 17 characters)",
+          "api_token": "MyŠkoda API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_vin": "The VIN must be exactly 17 characters.",
+      "invalid_auth": "The API key was rejected (expired or not authorized for this VIN).",
+      "cannot_connect": "Could not reach the MyŠkoda API."
+    },
+    "abort": {
+      "already_configured": "This vehicle is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Refresh interval (seconds)",
+          "spin": "Security PIN (S-PIN, required only for auxiliary heating)"
+        }
+      }
+    }
+  }
+}

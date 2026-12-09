@@ -1,0 +1,11 @@
+{
+  "domain": "skoda_myapi",
+  "name": "Skoda (My\u0160koda Public API)",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://public.api.connect.skoda-auto.cz/docs",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://public.api.connect.skoda-auto.cz/docs",
+  "requirements": [],
+  "version": "0.1.0"
+}
