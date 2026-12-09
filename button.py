@@ -5,6 +5,7 @@ import logging
 
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -98,7 +99,7 @@ class SkodaRefreshButton(_SkodaButtonBase):
                 translation_key="refresh",
                 name="Rafraîchir les données",
                 icon="mdi:refresh",
-                entity_category="diagnostic",
+                entity_category=EntityCategory.DIAGNOSTIC,
             ),
         )
 
