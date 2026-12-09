@@ -7,13 +7,12 @@ from homeassistant.components.button import ButtonEntity, ButtonEntityDescriptio
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import SkodaApiError
-from .const import CONF_VIN, DOMAIN
+from .const import DOMAIN
 from .coordinator import SkodaDataUpdateCoordinator
+from .entity import SkodaEntity
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -31,18 +30,15 @@ async def async_setup_entry(
     )
 
 
-class _SkodaButtonBase(CoordinatorEntity[SkodaDataUpdateCoordinator], ButtonEntity):
+class _SkodaButtonBase(SkodaEntity, ButtonEntity):
     def __init__(
         self,
         coordinator: SkodaDataUpdateCoordinator,
         entry: ConfigEntry,
         description: ButtonEntityDescription,
     ) -> None:
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry, description.key)
         self.entity_description = description
-        vin = entry.data[CONF_VIN]
-        self._attr_unique_id = f"{vin}_{description.key}"
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, vin)})
 
 
 class SkodaStartVentilationButton(_SkodaButtonBase):

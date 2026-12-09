@@ -8,9 +8,7 @@ from homeassistant.components.number import NumberEntity, NumberEntityDescriptio
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE, UnitOfTemperature
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import SkodaApiError
 from .const import (
@@ -21,10 +19,10 @@ from .const import (
     CHARGE_LIMIT_MAX,
     CHARGE_LIMIT_MIN,
     CHARGE_LIMIT_STEP,
-    CONF_VIN,
     DOMAIN,
 )
 from .coordinator import SkodaDataUpdateCoordinator
+from .entity import SkodaEntity
 from .util import deep_get
 
 _LOGGER = logging.getLogger(__name__)
@@ -42,7 +40,7 @@ async def async_setup_entry(
     )
 
 
-class SkodaChargeLimitNumber(CoordinatorEntity[SkodaDataUpdateCoordinator], NumberEntity):
+class SkodaChargeLimitNumber(SkodaEntity, NumberEntity):
     """Limite de charge cible (%). Écrit via PUT charging/limit."""
 
     _attr_native_min_value = CHARGE_LIMIT_MIN
@@ -53,13 +51,10 @@ class SkodaChargeLimitNumber(CoordinatorEntity[SkodaDataUpdateCoordinator], Numb
     _attr_icon = "mdi:battery-charging-80"
 
     def __init__(self, coordinator: SkodaDataUpdateCoordinator, entry: ConfigEntry) -> None:
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry, "charge_limit")
         self.entity_description = NumberEntityDescription(
             key="charge_limit", translation_key="charge_limit", name="Limite de charge"
         )
-        vin = entry.data[CONF_VIN]
-        self._attr_unique_id = f"{vin}_charge_limit"
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, vin)})
 
     @property
     def native_value(self) -> float | None:
@@ -81,9 +76,7 @@ class SkodaChargeLimitNumber(CoordinatorEntity[SkodaDataUpdateCoordinator], Numb
         await self.coordinator.async_request_refresh()
 
 
-class SkodaAcTargetTemperatureNumber(
-    CoordinatorEntity[SkodaDataUpdateCoordinator], NumberEntity
-):
+class SkodaAcTargetTemperatureNumber(SkodaEntity, NumberEntity):
     """Température cible de la climatisation.
 
     L'API ne permet pas de changer la cible sans (re)démarrer la
@@ -100,15 +93,12 @@ class SkodaAcTargetTemperatureNumber(
     _attr_icon = "mdi:thermometer"
 
     def __init__(self, coordinator: SkodaDataUpdateCoordinator, entry: ConfigEntry) -> None:
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry, "ac_target_temperature")
         self.entity_description = NumberEntityDescription(
             key="ac_target_temperature",
             translation_key="ac_target_temperature",
             name="Température cible climatisation",
         )
-        vin = entry.data[CONF_VIN]
-        self._attr_unique_id = f"{vin}_ac_target_temperature"
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, vin)})
 
     @property
     def native_value(self) -> float | None:

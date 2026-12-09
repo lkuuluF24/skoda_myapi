@@ -4,6 +4,7 @@
       "user": {
         "title": "Connexion de votre véhicule Škoda",
         "data": {
+          "name": "Nom du véhicule (sert à nommer l'appareil et ses entités)",
           "vin": "Numéro d'identification du véhicule (VIN, 17 caractères)",
           "api_token": "Clé d'API MyŠkoda"
         }

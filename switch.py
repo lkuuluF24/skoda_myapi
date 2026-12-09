@@ -8,9 +8,7 @@ from homeassistant.components.switch import SwitchEntity, SwitchEntityDescriptio
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import SkodaApiError
 from .const import (
@@ -19,10 +17,10 @@ from .const import (
     AUX_HEATING_DEFAULT_TARGET_TEMP,
     AUX_HEATING_START_MODE_HEATING,
     CONF_SPIN,
-    CONF_VIN,
     DOMAIN,
 )
 from .coordinator import SkodaDataUpdateCoordinator
+from .entity import SkodaEntity
 from .util import deep_get
 
 _LOGGER = logging.getLogger(__name__)
@@ -41,19 +39,16 @@ async def async_setup_entry(
     )
 
 
-class _SkodaSwitchBase(CoordinatorEntity[SkodaDataUpdateCoordinator], SwitchEntity):
+class _SkodaSwitchBase(SkodaEntity, SwitchEntity):
     def __init__(
         self,
         coordinator: SkodaDataUpdateCoordinator,
         entry: ConfigEntry,
         description: SwitchEntityDescription,
     ) -> None:
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry, description.key)
         self.entity_description = description
         self._entry = entry
-        vin = entry.data[CONF_VIN]
-        self._attr_unique_id = f"{vin}_{description.key}"
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, vin)})
 
     async def _refresh_soon(self) -> None:
         # Les endpoints d'action renvoient 202 (accepté) avant que le véhicule

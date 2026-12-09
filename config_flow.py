@@ -6,6 +6,7 @@ from typing import Any
 
 import voluptuous as vol
 from homeassistant import config_entries
+from homeassistant.const import CONF_NAME
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
@@ -15,8 +16,11 @@ from .const import CONF_API_TOKEN, CONF_SPIN, CONF_VIN, DEFAULT_SCAN_INTERVAL, D
 
 _LOGGER = logging.getLogger(__name__)
 
+DEFAULT_NAME = "Škoda"
+
 STEP_USER_SCHEMA = vol.Schema(
     {
+        vol.Required(CONF_NAME, default=DEFAULT_NAME): str,
         vol.Required(CONF_VIN): str,
         vol.Required(CONF_API_TOKEN): str,
     }
@@ -36,6 +40,9 @@ class SkodaMyApiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             vin = user_input[CONF_VIN].strip().upper()
             api_token = user_input[CONF_API_TOKEN].strip()
+            # Le nom choisi devient le titre de l'entrée et le nom de l'appareil :
+            # HA s'en sert pour préfixer les entity_id (ex. sensor.elroq_...).
+            name = user_input[CONF_NAME].strip() or DEFAULT_NAME
 
             if len(vin) != 17:
                 errors[CONF_VIN] = "invalid_vin"
@@ -56,7 +63,7 @@ class SkodaMyApiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     errors["base"] = "cannot_connect"
                 else:
                     return self.async_create_entry(
-                        title=f"Škoda {vin}",
+                        title=name,
                         data={CONF_VIN: vin, CONF_API_TOKEN: api_token},
                     )
 

@@ -34,6 +34,7 @@ Limites connues :
 - Le chauffage des vitres n'est pas pilotable (statut uniquement).
 - Selon le modèle et le marché, certaines données peuvent être absentes : les entités correspondantes restent « inconnues ».
 - Les noms d'entités sont actuellement en français.
+- Mise à jour depuis la 0.1.0 : les entity_id existants ne changent pas. Renommez l'appareil dans HA (Paramètres → Appareils) et acceptez de renommer aussi les entités.
 
 ### Prérequis
 
@@ -57,8 +58,11 @@ L'intégration n'est pas (encore) disponible dans HACS : l'installation est manu
    Vous devez obtenir `custom_components/skoda_myapi/manifest.json`.
 2. Redémarrez Home Assistant.
 3. Allez dans **Paramètres → Appareils et services → Ajouter une intégration**, cherchez **« Skoda (MyŠkoda Public API) »**.
-4. Saisissez le VIN et la clé d'API.
+4. Saisissez un **nom de véhicule** (ex. « Elroq »), le VIN et la clé d'API.
+   Le nom sert à nommer l'appareil et ses entités : `sensor.elroq_niveau_de_batterie`, `button.elroq_rafraichir_les_donnees`…
 5. (Optionnel) Dans les **options** de l'intégration : réglez l'intervalle de rafraîchissement (60 à 3600 s, 300 s par défaut) et le S-PIN.
+
+**Plusieurs véhicules** : ajoutez l'intégration une fois par véhicule, chacun avec son VIN et un nom différent.
 
 Mise à jour : `git pull` dans `custom_components/skoda_myapi/` (ou remplacez les fichiers), puis redémarrez Home Assistant.
 
@@ -89,6 +93,7 @@ Known limitations:
 - Window heating cannot be controlled (status only).
 - Depending on model and market, some data may be missing: those entities stay "unknown".
 - Entity names are currently in French.
+- Upgrading from 0.1.0: existing entity IDs are kept. Rename the device in HA (Settings → Devices) and accept renaming its entities too.
 
 ### Requirements
 
@@ -112,8 +117,11 @@ The integration is not (yet) available in HACS: installation is manual.
    You should end up with `custom_components/skoda_myapi/manifest.json`.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & services → Add integration** and search for **"Skoda (MyŠkoda Public API)"**.
-4. Enter the VIN and the API key.
+4. Enter a **vehicle name** (e.g. "Elroq"), the VIN and the API key.
+   The name is used for the device and its entities: `sensor.elroq_niveau_de_batterie`, `button.elroq_rafraichir_les_donnees`…
 5. (Optional) In the integration **options**: set the refresh interval (60–3600 s, default 300 s) and the S-PIN.
+
+**Several vehicles**: add the integration once per vehicle, each with its own VIN and a different name.
 
 Updating: run `git pull` in `custom_components/skoda_myapi/` (or replace the files), then restart Home Assistant.
 

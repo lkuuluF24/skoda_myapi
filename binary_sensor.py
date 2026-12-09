@@ -16,12 +16,11 @@ from homeassistant.components.binary_sensor import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CONF_VIN, DOMAIN
+from .const import DOMAIN
 from .coordinator import SkodaDataUpdateCoordinator
+from .entity import SkodaEntity
 from .util import deep_get
 
 
@@ -110,7 +109,7 @@ async def async_setup_entry(
     )
 
 
-class SkodaBinarySensor(CoordinatorEntity[SkodaDataUpdateCoordinator], BinarySensorEntity):
+class SkodaBinarySensor(SkodaEntity, BinarySensorEntity):
     entity_description: SkodaBinarySensorDescription
 
     def __init__(
@@ -119,11 +118,8 @@ class SkodaBinarySensor(CoordinatorEntity[SkodaDataUpdateCoordinator], BinarySen
         entry: ConfigEntry,
         description: SkodaBinarySensorDescription,
     ) -> None:
-        super().__init__(coordinator)
+        super().__init__(coordinator, entry, description.key)
         self.entity_description = description
-        vin = entry.data[CONF_VIN]
-        self._attr_unique_id = f"{vin}_{description.key}"
-        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, vin)})
 
     @property
     def is_on(self) -> bool | None:
